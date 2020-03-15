@@ -1,7 +1,7 @@
 # Linux Service Upgrade
 _Running important scripts as a systemd service on the raspi_
 
-##Synopsis
+## Synopsis
 Previously there had been some bash script written to start up the Rover-Controller script. Something went wrong with this so it has been changed to a _Linux Service_ that starts on raspi-boot. 
 
 ### The Controller Service 
