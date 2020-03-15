@@ -2,10 +2,11 @@ Our project uses a CD74HC4051 multiplexer for iterating through the 8 temperatur
 
 ![Pin out for multiplexer ](https://www.electronicwings.com/public/images/user_images/images/Component_and_Parts/CD74HC4051/CD74HC4051%20Pin%20Diagram.png)
 
+## Pin Mapping
 Digital pins 2, 3, 4, 5 should connect to channels 11, 10, 9, 6 on the multiplexer, respectively.
 The 4 interior temperature sensors should be connected to channels A0-A3 on the multiplexer, with the 4 exterior sensors connected to channels A4-A7.
 
-
+## Code Explanation
 Using 3 digital write pins on the Arduino, we represent a 3-bit value (0-7) to be interpreted by the multiplexer. We define 3 variables to store the bytes:
 
 ```CPP
