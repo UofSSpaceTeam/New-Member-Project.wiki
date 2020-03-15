@@ -19,6 +19,8 @@ int sel2 = 2;
 int enable = 5;
 ```
 
+Digital pins 2, 3, 4, 5 should connect to channels 11, 10, 9, 6 on the multiplexer, respectively.
+
 Within the setup function we initialize our byte variable to zeros and define our digital pins to be outputs:
 
 ```CPP
