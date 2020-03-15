@@ -1,4 +1,3 @@
-# Linux Service Upgrade
 _Running important scripts as a systemd service on the raspi_
 
 ## Synopsis
