@@ -1,4 +1,4 @@
-Our project uses a CD74HC4051 multiplexer for iterating through the 8 temperature sensors on the rover. The pin out for the multiplexer can be found below.
+Our project uses a [CD74HC4051](http://www.ti.com/lit/ds/symlink/cd74hc4051.pdf) multiplexer for iterating through the 8 temperature sensors on the rover. The pin out for the multiplexer can be found below.
 
 ![Pin out for multiplexer ](https://www.electronicwings.com/public/images/user_images/images/Component_and_Parts/CD74HC4051/CD74HC4051%20Pin%20Diagram.png)
 
