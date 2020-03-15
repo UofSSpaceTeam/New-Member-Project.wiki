@@ -11,7 +11,7 @@ Previously there had been some bash script written to start up the Rover-Control
 3. Write configuration for your service (see next section)
 
 
-### The Controller Service 
+### [The Controller Service]( https://github.com/UofSSpaceTeam/New-Member-Project/blob/master/Controller/MiniRoverController.py)
 The Controller service is in charge of creating a connection to the Xbox controller, reading it's input data, modifying, and sending that data via GPIO on the pi to the servos that drive the wheels of the mini rover.
 **TODO Check raspi to ensure the following settings
 ```
@@ -24,7 +24,7 @@ Restart=always
 User=raspi
 ExecStart=/usr/bin/env python3 /usr/raspi/MiniRover/Controller/MiniRoverController.py
 ```
-### The Temperature Service (coming soon)
+### [The Temperature Service](https://github.com/UofSSpaceTeam/New-Member-Project/blob/polar-challenge/TemperatureSensor/ArduinoTemp.py) (coming soon)
 The Temperature service is in charge of connecting to the Arduino running all of our sensors. A Serial connection is made between the raspi and the arduino, the arduino sends a string containing the read data, which the service logs to a csv file.
 **TODO Check raspi to ensure the following settings
 ```
