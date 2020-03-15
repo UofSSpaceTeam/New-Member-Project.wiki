@@ -9,11 +9,42 @@ byte s0;
 byte s1;   // the three digital pins for the bits     
 byte s2;
 ```
-Next we initialize 3 variables for our digital pins:
+Next we initialize 3 variables for our digital write pins, and one enable pin:
 
 ```CPP
 int sel0  = 4; // Selecters 0,1,2 to pick channel
 int sel1 = 3;
 int sel2 = 2;
+
+int enable = 5;
 ```
 
+Within the setup function we initialize our byte variable to zeros and define our digital pins to be outputs:
+
+```CPP
+ s0 = 0;
+ s1 = 0;
+ s2 = 0;
+  
+ pinMode(sel2, OUTPUT);    // s0
+ pinMode(sel1, OUTPUT);    // s1
+ pinMode(sel0, OUTPUT);    // s2
+ pinMode(enable,OUTPUT);   //vE
+``` 
+
+Within the Arduino's main loop function we first write to our enable pin, then enter a for-loop that walks through the number of sensors we have, setting our byte variables to the correct values. Here the _count _variable will loop 0 through 7, with _s0, s1, and s2_ being set to 1 or 0 depending on the binary representation of _count_:
+
+```CPP
+  //Enable the mux
+    digitalWrite(enable,LOW);
+    int numSensors = 3;
+
+	// loop over 
+    for (int count=0; count < numSensors ; count++) { //loop through each channel, checking for a signal
+      
+      int row = count; //channel 5 = 5th element in the bin list -> 101 etc. 
+      //Read mux selector bits
+      s0 = bitRead(row,0); //bitRead() -> parameter 1 = binary sequence, parameter 2 = which bit to read, starting from the right most bit
+      s1 = bitRead(row,1); //channel 7 = 111, 1 = 2nd bit 
+      s2 = bitRead(row,2); // third bit
+```
