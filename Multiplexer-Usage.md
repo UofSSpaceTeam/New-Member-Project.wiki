@@ -48,3 +48,29 @@ Within the Arduino's main loop function we first write to our enable pin, then e
       s1 = bitRead(row,1); //channel 7 = 111, 1 = 2nd bit 
       s2 = bitRead(row,2); // third bit
 ```
+
+Still within the for-loop, we send our binary values to our digital pins, and delay for 50ms to allow the multiplexer time to adjust its channels. We then do an analog read of the output of the multiplexer, which corresponds to one of the 8 temperature sensors we are iterating through:
+
+```CPP
+      //write selector bits gates
+      digitalWrite(sel2, s2); // send the bits to the digital pins 
+      digitalWrite(sel1, s1);
+      digitalWrite(sel0, s0);
+
+      delay(50);
+
+      //Grab reading through gate
+      int reading = analogRead(A0);
+```
+
+Finally, we send our value into the modify function which type casts it to a float and multiplies it by a constant so it returns the sensors value in degrees Celsius. The value is then added to an array to later be conveyed to the pi, followed by another delay to give the system time to read the analog value:
+
+```CPP
+      //Apply mod for correct temp
+      float value = modify(reading);
+
+      //Assign to array
+      valuesToSend[count] = value;
+
+      delay (50); // time to read the values
+```
