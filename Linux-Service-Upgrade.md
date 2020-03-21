@@ -22,7 +22,7 @@ Description=Rover Controller script
 Type=simple
 Restart=always
 User=raspi
-ExecStart=/usr/bin/env python3 /usr/raspi/MiniRover/Controller/MiniRoverController.py
+ExecStart=/usr/bin/env python3 /home/raspi/MiniRover/Controller/MiniRoverController.py
 ```
 ### [The Temperature Service](https://github.com/UofSSpaceTeam/New-Member-Project/blob/polar-challenge/TemperatureSensor/ArduinoTemp.py) (coming soon)
 The Temperature service is in charge of connecting to the Arduino running all of our sensors. A Serial connection is made between the raspi and the arduino, the arduino sends a string containing the read data, which the service logs to a csv file.
@@ -35,7 +35,7 @@ Description=Rover Temperature monitoring script
 Type=simple
 Restart=always
 User=raspi
-ExecStart=/usr/bin/env python3 /usr/raspi/MiniRover/TemperatureSensor/ArduinoTemp.py
+ExecStart=/usr/bin/env python3 /home/raspi/MiniRover/TemperatureSensor/ArduinoTemp.py
 ```
 
 ### References
